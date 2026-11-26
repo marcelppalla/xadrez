@@ -2,17 +2,17 @@ from validacoes import *
 
 #PEAO
 #verifica se é o primeiro movimento do peão
-def primeiro_mov(linhaI):
-    if (controlar_turno()=="Brancas jogam" and linhaI==6) or ((controlar_turno()=="Pretas jogam" and linhaI==1)):
+def primeiro_mov(linhaI,rodada_atual):
+    if (controlar_turno(rodada_atual)=="Brancas jogam" and linhaI==6) or ((controlar_turno(rodada_atual)=="Pretas jogam" and linhaI==1)):
         return True
     return False 
 
-def validacao_mov_peao(linhaI,colunaI,linhaF,colunaF):
-    direcao=direcao_peca()
+def validacao_mov_peao(linhaI,colunaI,linhaF,colunaF,rodada_atual):
+    direcao=direcao_peca(rodada_atual)
     #se o peao não se mexer no eixo horizontal
     if colunaI==colunaF:
         #se for o primeiro movimento do peão
-        if primeiro_mov(linhaI):
+        if primeiro_mov(linhaI,rodada_atual):
             #pode andar até 1 ou 2 casas em sua direção
             if linhaF==(linhaI+2*direcao) or linhaF==(linhaI+direcao):
                 return True
@@ -23,8 +23,8 @@ def validacao_mov_peao(linhaI,colunaI,linhaF,colunaF):
                return True
         return False
 
-def validacao_captura_peao(linhaI,colunaI,linhaF,colunaF):
-    direcao=direcao_peca()
+def validacao_captura_peao(linhaI,colunaI,linhaF,colunaF,rodada_atual):
+    direcao=direcao_peca(rodada_atual)
     #so pode andar 1 casa para frente
     if linhaF==(linhaI+direcao):
         #so pode ir 1 casa à direita ou esquerda

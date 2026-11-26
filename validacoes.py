@@ -1,7 +1,7 @@
-from tabuleiro import * 
+from tabuleiro import *
 
-def direcao_peca():
-    turno=controlar_turno()
+def direcao_peca(rodada_atual):
+    turno=controlar_turno(rodada_atual)
     #brancas sobem
     if turno=="Brancas jogam":
         return -1
@@ -16,7 +16,7 @@ def sairInercia(linhaI, colunaI, linhaF, colunaF):
     return False
 
 #veririca se a posição de origem não está vazia
-def posicao_nao_vazia(linhaI,colunaI):
+def posicao_nao_vazia(linhaI,colunaI,tabuleiro):
     if tabuleiro[linhaI][colunaI]!=" ":
         return True
     return False
@@ -29,16 +29,12 @@ def posicao_valida(linha, coluna):
         return True
     return False
 
-#rodada e controle de turno
-rodada_atual=1
-
 #incrementa a rodada
-def trocar_turno():
-    global rodada_atual
+def trocar_turno(rodada_atual):
     rodada_atual+=1
     return rodada_atual
 
-def controlar_turno():
+def controlar_turno(rodada_atual):
     #se a rodada for par, será a vez das pretas
     if rodada_atual%2==0:
        return "Pretas jogam"
@@ -56,8 +52,8 @@ def eh_branca(peca):
     return False
 
 #verifica se a cor da peça escolhida está condizente com a rodada
-def validacao_cor(peca):
-    turno=controlar_turno()
+def validacao_cor(peca,rodada_atual):
+    turno=controlar_turno(rodada_atual)
     if turno == "Brancas jogam":
         #se for branca
         if eh_branca(peca):
@@ -77,15 +73,15 @@ def validacao_cor(peca):
             return False
 
 # validação específica do movimento de cada peça
-def validacao_mov_peca(peca, linhaI, colunaI, linhaF, colunaF,captura=False):
+def validacao_mov_peca(rodada_atual,peca, linhaI, colunaI, linhaF, colunaF,captura=False):
     match peca:
         # retorna um boolean
         case "p":
             from pecas import validacao_mov_peao,validacao_captura_peao
             #peao possui validação específica de captura
             if captura:
-                return validacao_captura_peao(linhaI,colunaI,linhaF,colunaF)
-            return validacao_mov_peao(linhaI, colunaI, linhaF, colunaF)
+                return validacao_captura_peao(linhaI,colunaI,linhaF,colunaF,rodada_atual)
+            return validacao_mov_peao(linhaI, colunaI, linhaF, colunaF,rodada_atual)
         case "b":
             from pecas import validacao_mov_bispo
             return validacao_mov_bispo(linhaI, colunaI, linhaF, colunaF)
@@ -109,7 +105,7 @@ def cores_diferentes(atacante,adversaria):
         return True
     return False
 
-def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF):
+def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro):
     #cavalo pula, não precisa verificar
     if peca == "c":
         return True
@@ -148,31 +144,31 @@ def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF):
 #linhaF: linha final
 #colunaI: coluna inicial
 #colunaF: coluna final
-def validacao(peca,linhaI,colunaI,linhaF,colunaF):   
+def validacao(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual):   
     #se os parâmetros finais forem válidos
     if posicao_valida(linhaF,colunaF):
         #se a pos de origem não estiver vazia
-        if posicao_nao_vazia(linhaI,colunaI):
+        if posicao_nao_vazia(linhaI,colunaI,tabuleiro):
             #se sair da inercia
             if sairInercia(linhaI, colunaI, linhaF, colunaF):
                 #se passar pela validação de cor
-                if validacao_cor(peca):
+                if validacao_cor(peca,rodada_atual):
                     peca=peca.lower()
                     pos_origem=tabuleiro[linhaI][colunaI]
                     pos_destino=tabuleiro[linhaF][colunaF]
                     #se o caminho estiver livre para avançar
-                    if caminho_livre(peca,linhaI,colunaI,linhaF,colunaF):
+                    if caminho_livre(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro):
                         #se houver uma peça na pos destino
                         if pos_destino!=" ":
                             #se forem de cores diferentes
                             if cores_diferentes(pos_origem,pos_destino):
                                 #chama a função com captura=True
-                                if validacao_mov_peca(peca,linhaI,colunaI,linhaF,colunaF,True):
+                                if validacao_mov_peca(rodada_atual,peca,linhaI,colunaI,linhaF,colunaF,True):
                                         return True
                         #se não houver nenhuma peça no destino
                         else:
                             #validacao especifica de cada peca
-                            if validacao_mov_peca(peca,linhaI,colunaI,linhaF,colunaF):
+                            if validacao_mov_peca(rodada_atual,peca,linhaI,colunaI,linhaF,colunaF):
                                 return True
 
 #verifica a cada rodada se o jogo acabou (se há apenas um rei)

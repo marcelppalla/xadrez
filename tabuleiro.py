@@ -44,8 +44,33 @@ def eh_branca(peca):
         return True
     return False
 
-#variável global
-tabuleiro=criar_tabuleiro()
+def salvarJogo(tabuleiro,rodada_atual):
+    try:
+        #salva o estado do tabuleiro
+        printer=open("xadrez.txt","w")
+        for linha in tabuleiro:
+            for letra in linha:
+                printer.write(letra)
+            printer.write("\n")
+        #salva o turno
+        printer.write(str(rodada_atual))
+        printer.close()
+        print("Jogo salvo com sucesso!")
+    except FileNotFoundError:
+        print("Não foi possível salvar o jogo.")
 
-if __name__ == "__main__":
-    mostrar_tabuleiro(tabuleiro)
+def carregarJogo():
+    tabuleiro_carregado=[]
+    try:
+        reader=open("xadrez.txt","r")
+        linhas=reader.readlines()
+        for i in range(8):
+            linha_tabuleiro=[]
+            for j in range(len(linhas[i])):
+                linha_tabuleiro.append(linhas[i][j])
+            tabuleiro_carregado.append(linha_tabuleiro)
+        #captura o número da rodada salva
+        rodada_carregada=int(linhas[8])
+        return [tabuleiro_carregado,rodada_carregada]
+    except FileNotFoundError:
+        print("Não foi encontrado jogo anterior")

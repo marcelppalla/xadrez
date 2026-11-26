@@ -48,7 +48,7 @@ def mostrar_capturadas(capturadas):
         print(capturadas[i],end=" ")
 
 
-def mover(linhaIn,colunaIn,linhaFn,colunaFn):
+def mover(linhaIn,colunaIn,linhaFn,colunaFn,tabuleiro,rodada_atual):
         #conversão
         linhaI=converter_linha(linhaIn)
         linhaF=converter_linha(linhaFn)
@@ -60,7 +60,7 @@ def mover(linhaIn,colunaIn,linhaFn,colunaFn):
             #define a peça
             peca=tabuleiro[linhaI][colunaI]
             #chama a validação geral
-            if validacao(peca,linhaI,colunaI,linhaF,colunaF):
+            if validacao(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual):
                 #esvazia a posição de origem deixada
                 tabuleiro[linhaI][colunaI]=" "
                 alvo=tabuleiro[linhaF][colunaF]
