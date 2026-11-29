@@ -35,9 +35,7 @@ def converter_linha(linha):
                 print("A linha deve ser um número de 1 a 8")
                 exit()
 
-brancas_capturadas=[]
-pretas_capturadas=[]
-def armazenar_capturadas(capturada,brancas=brancas_capturadas,pretas=pretas_capturadas):
+def armazenar_capturadas(capturada,brancas,pretas):
     if eh_branca(capturada):
         brancas.append(capturada)
     else:
@@ -48,7 +46,7 @@ def mostrar_capturadas(capturadas):
         print(capturadas[i],end=" ")
 
 
-def mover(linhaIn,colunaIn,linhaFn,colunaFn,tabuleiro,rodada_atual):
+def mover(linhaIn,colunaIn,linhaFn,colunaFn,tabuleiro,rodada_atual,brancas,pretas):
         #conversão
         linhaI=converter_linha(linhaIn)
         linhaF=converter_linha(linhaFn)
@@ -67,10 +65,9 @@ def mover(linhaIn,colunaIn,linhaFn,colunaFn,tabuleiro,rodada_atual):
                 #se houver uma peça na posição destino
                 if alvo!=" ":
                     #armazena-a
-                    armazenar_capturadas(alvo)
+                    armazenar_capturadas(alvo,brancas,pretas)
                 #armazena a peca na posição destino
                 tabuleiro[linhaF][colunaF]=peca
                 #sinaliza que moveu
                 return True
         return False
-
