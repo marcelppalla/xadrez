@@ -5,13 +5,16 @@ from tabuleiro import *
 #define se criará um tabuleiro novo ou carregará um antigo
 carregar=input("Carregar jogo?S/N ").lower()
 if carregar=="s":
-    tabuleiro=carregarJogo()[0]
-    rodada_atual=carregarJogo()[1]
-    brancas_capturadas=carregarJogo()[2]
-    pretas_capturadas=carregarJogo()[3]
+    arquivo="xadrez.csv"
+    tabuleiro=carregar_jogo(arquivo)[0]
+    rodada_atual=carregar_jogo(arquivo)[1]
+    brancas_capturadas=carregar_jogo(arquivo)[2]
+    pretas_capturadas=carregar_jogo(arquivo)[3]
 else:
     tabuleiro=criar_tabuleiro()
     rodada_atual=1
+    brancas_capturadas=[]
+    pretas_capturadas=[]
 
 while reiVivo(tabuleiro):
     print("Rodada: "+str(rodada_atual))
@@ -30,7 +33,7 @@ while reiVivo(tabuleiro):
     if i=="s":
         salvar=input("Salvar jogo?S/N ").lower()
         if salvar=="s":
-            salvarJogo(tabuleiro,rodada_atual)
+            salvarJogo("xadrez.csv",tabuleiro,rodada_atual,brancas_capturadas,pretas_capturadas)
         exit()
     f=input("Posição de destino (linha,coluna): ")
     print()
@@ -40,7 +43,7 @@ while reiVivo(tabuleiro):
     linhaF=f[0]
     colunaF=f[1]
     
-    if mover(linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual):
+    if mover(linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual,brancas_capturadas,pretas_capturadas):
         rodada_atual=trocar_turno(rodada_atual)
     else:
         print("Jogada inválida!")
