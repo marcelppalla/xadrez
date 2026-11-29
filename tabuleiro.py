@@ -47,13 +47,17 @@ def eh_branca(peca):
 def salvarJogo(tabuleiro,rodada_atual):
     try:
         #salva o estado do tabuleiro
-        printer=open("xadrez.txt","w")
+        printer=open("xadrez.txt","w", newline="\n")
         for linha in tabuleiro:
             for letra in linha:
                 printer.write(letra)
             printer.write("\n")
         #salva o turno
         printer.write(str(rodada_atual))
+        from mover import brancas_capturadas,pretas_capturadas
+        for item in brancas_capturadas:
+            printer.write(item)
+        printer.write("\n")
         printer.close()
         print("Jogo salvo com sucesso!")
     except FileNotFoundError:
@@ -66,11 +70,15 @@ def carregarJogo():
         linhas=reader.readlines()
         for i in range(8):
             linha_tabuleiro=[]
-            for j in range(len(linhas[i])):
+            for j in range(8):
                 linha_tabuleiro.append(linhas[i][j])
-            tabuleiro_carregado.append(linha_tabuleiro)
+            if len(linha_tabuleiro)>0:
+                tabuleiro_carregado.append(linha_tabuleiro)
         #captura o número da rodada salva
-        rodada_carregada=int(linhas[8])
-        return [tabuleiro_carregado,rodada_carregada]
+        rodada_carregada=int(linhas[8][0])
+        brancas_capturadas_carregada=linhas[8][1]
+        pretas_capturadas_carregada=linhas[8][2]
+        reader.close()
+        return [tabuleiro_carregado,rodada_carregada,brancas_capturadas_carregada,pretas_capturadas_carregada]
     except FileNotFoundError:
         print("Não foi encontrado jogo anterior")

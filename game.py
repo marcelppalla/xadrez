@@ -7,6 +7,8 @@ carregar=input("Carregar jogo?S/N ").lower()
 if carregar=="s":
     tabuleiro=carregarJogo()[0]
     rodada_atual=carregarJogo()[1]
+    brancas_capturadas=carregarJogo()[2]
+    pretas_capturadas=carregarJogo()[3]
 else:
     tabuleiro=criar_tabuleiro()
     rodada_atual=1
@@ -29,7 +31,7 @@ while reiVivo(tabuleiro):
         salvar=input("Salvar jogo?S/N ").lower()
         if salvar=="s":
             salvarJogo(tabuleiro,rodada_atual)
-            exit()
+        exit()
     f=input("Posição de destino (linha,coluna): ")
     print()
 
