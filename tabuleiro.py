@@ -1,3 +1,5 @@
+import csv
+
 def criar_tabuleiro():
     """
     Cria o tabuleiro 8x8 e posiciona todas as peças no estado inicial do jogo de xadrez.
@@ -18,8 +20,6 @@ def criar_tabuleiro():
     return tabuleiro
 
 def mostrar_tabuleiro(tabuleiro):
-    from mover import brancas_capturadas,pretas_capturadas,mostrar_capturadas
-
     """
     Mostra o tabuleiro com as letras das colunas e os números das linhas.
     """
@@ -44,33 +44,50 @@ def eh_branca(peca):
         return True
     return False
 
-def salvarJogo(tabuleiro,rodada_atual):
-    try:
-        #salva o estado do tabuleiro
-        printer=open("xadrez.txt","w")
-        for linha in tabuleiro:
-            for letra in linha:
-                printer.write(letra)
-            printer.write("\n")
-        #salva o turno
-        printer.write(str(rodada_atual))
-        printer.close()
-        print("Jogo salvo com sucesso!")
+def salvarJogo(nome_arquivo,tabuleiro,rodada_atual,brancas,pretas):
+    try:    
+        with open(nome_arquivo,"w", encoding="utf-8",newline="") as arquivo:
+            printer=csv.writer(arquivo)
+            #salva linha por linha do tabuleiro no arquivo csv
+            for linha in tabuleiro:
+                printer.writerow(linha)
+            #salva a rodada atual
+            printer.writerow([rodada_atual]) #[8]
+            #salva pecas capturadas brancas
+            printer.writerow(brancas) #[9]
+            #salva pecas capturadas pretas
+            printer.writerow(pretas) #[10]
     except FileNotFoundError:
-        print("Não foi possível salvar o jogo.")
+        print("Arquivo não encontrado!")
 
-def carregarJogo():
-    tabuleiro_carregado=[]
-    try:
-        reader=open("xadrez.txt","r")
-        linhas=reader.readlines()
-        for i in range(8):
-            linha_tabuleiro=[]
-            for j in range(len(linhas[i])):
-                linha_tabuleiro.append(linhas[i][j])
-            tabuleiro_carregado.append(linha_tabuleiro)
-        #captura o número da rodada salva
-        rodada_carregada=int(linhas[8])
-        return [tabuleiro_carregado,rodada_carregada]
-    except FileNotFoundError:
-        print("Não foi encontrado jogo anterior")
+def carregar_jogo(nome_arquivo):
+    try:    
+        with open(nome_arquivo,"r",encoding="utf-8",newline="") as arquivo:
+            leitura= csv.reader(arquivo)
+            capturadas=[]
+            tabuleiro_carregado=[]
+            rodada_carregada=0
+            L=0
+            for linha in leitura:
+                if L<8:
+                    linha_tabuleiro=[]
+                    C=0
+                    while C < 8:
+                        linha_tabuleiro.append(linha[C])
+                        C+=1
+                    tabuleiro_carregado.append(linha_tabuleiro)
+                if L==8: #leitura[8]
+                    rodada_carregada=int(linha[0])
+                if L>8:
+                    capturadas.append(carregar_capturadas(nome_arquivo,linha))
+                L+=1
+        return [tabuleiro_carregado,rodada_carregada,capturadas[0],capturadas[1]]
+    except FileNotFoundError:                          #brancas     #pretas
+        print("Arquivo não encontrado!")
+        exit()
+
+def carregar_capturadas(nome_arquivo,linha):
+    lista_capturadas=[]
+    for peca in linha:
+        lista_capturadas.append(peca)
+    return lista_capturadas
