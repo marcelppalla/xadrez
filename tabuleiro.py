@@ -36,14 +36,6 @@ def mostrar_tabuleiro(tabuleiro):
         print("  +---+---+---+---+---+---+---+---+")
     print("\n    a   b   c   d   e   f   g   h")
 
-def eh_branca(peca):
-    """
-    Verifica se a peça pertence às brancas usando apenas comparação explícita de strings.
-    """
-    if peca == "P" or peca == "T" or peca == "C" or peca == "B" or peca == "D" or peca == "R":
-        return True
-    return False
-
 def salvarJogo(nome_arquivo,tabuleiro,rodada_atual,brancas,pretas):
     with open(nome_arquivo,"w", encoding="utf-8",newline="") as arquivo:
         printer=csv.writer(arquivo)

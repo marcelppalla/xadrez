@@ -205,5 +205,3 @@ def reiVivo(tabuleiro):
             print("Pretas venceram!") 
         return False
     return True
-
-#implementar verificação do xeque matte
