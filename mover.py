@@ -1,9 +1,10 @@
 from tabuleiro import *
 from validacoes import *
 
-#conversão da entrada para os padroes do motrar_tabuleiro()
-#coluna de letra para índices
-def converter_coluna(coluna):
+def converter_coluna(coluna:str)->int:
+    """
+    Converte entrada da coluna, de letra (a-h) para número (0-7)
+    """
     match coluna.lower():
         case "a":
             return 0
@@ -24,11 +25,17 @@ def converter_coluna(coluna):
         case _:
             return -1
 
-#linhas para os números corretos dos índices
-def converter_linha(linha):
+def converter_linha(linha:int)->int:
+    """
+    Converte a entrada das linhas para os números corretos dos índices: (1-8) para (0-7).
+    """
     return 8 - int(linha)
 
-def armazenar_capturadas(capturada,brancas,pretas):
+def armazenar_capturadas(capturada:str,brancas:list,pretas:list):
+    """
+    Armazena peças capturadas em sua lista específica a depender da cor.
+    """
+    #verifica a cor da peça
     if eh_branca(capturada):
         brancas.append(capturada)
     else:
@@ -39,7 +46,10 @@ def mostrar_capturadas(capturadas):
         print(capturadas[i],end=" ")
 
 
-def mover(linhaIn,colunaIn,linhaFn,colunaFn,tabuleiro,rodada_atual,brancas,pretas):
+def mover(linhaIn:int,colunaIn:int,linhaFn:int,colunaFn:int,tabuleiro:list,rodada_atual:int,brancas:list,pretas:list)->bool:
+        """
+        Atribui " " (vazio) à posição de origem e a peça movida à posição destino.
+        """
         #conversão
         linhaI=converter_linha(linhaIn)
         linhaF=converter_linha(linhaFn)

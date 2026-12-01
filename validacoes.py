@@ -1,6 +1,9 @@
 from tabuleiro import *
 
-def direcao_peca(rodada_atual):
+def direcao_peca(rodada_atual:int)->int:
+    """
+    Define a direção que a peça anda a depender do turno.
+    """
     turno=controlar_turno(rodada_atual)
     #brancas sobem
     if turno=="Brancas jogam":
@@ -9,19 +12,23 @@ def direcao_peca(rodada_atual):
     else:
         return 1
 
-#não ficar na mesma posição
-def sairInercia(linhaI, colunaI, linhaF, colunaF):
+def sairInercia(linhaI:int, colunaI:int, linhaF:int, colunaF:int)->bool:
+    """
+    Analisa se peça não ficou na mesma posição.
+    """
     if linhaI!=linhaF or colunaI!=colunaF:
         return True
     return False
 
-#veririca se a posição de origem não está vazia
-def posicao_nao_vazia(linhaI,colunaI,tabuleiro):
+def posicao_nao_vazia(linhaI:int, colunaI:int,tabuleiro:list)->bool:
+    """
+    Veririca se a posição de origem não está vazia.
+    """
     if tabuleiro[linhaI][colunaI]!=" ":
         return True
     return False
 
-def posicao_valida(linha, coluna):
+def posicao_valida(linha:int, coluna:int)->bool:
     """
     Verifica se a posição está dentro dos limites do tabuleiro.
     """
@@ -29,12 +36,17 @@ def posicao_valida(linha, coluna):
         return True
     return False
 
-#incrementa a rodada
-def trocar_turno(rodada_atual):
+def trocar_turno(rodada_atual:int)->int:
+    """
+    Incrementa a rodada.
+    """
     rodada_atual+=1
     return rodada_atual
 
-def controlar_turno(rodada_atual):
+def controlar_turno(rodada_atual:int)->str:
+    """
+    Printa cor da vez conforme o número da rodada (par ou ímpar).
+    """
     #se a rodada for par, será a vez das pretas
     if rodada_atual%2==0:
        return "Pretas jogam"
@@ -42,17 +54,16 @@ def controlar_turno(rodada_atual):
     else:
        return "Brancas jogam"
 
-#verifica se a peça é branca (maiúscula)
-def eh_branca(peca):
+def eh_branca(peca:str)->bool:
     """
-    Verifica se a peça pertence às brancas usando apenas comparação explícita de strings.
+    Verifica se a peça pertence às brancas, verificando se é maiúscula.
     """
     if peca == "P" or peca == "T" or peca == "C" or peca == "B" or peca == "D" or peca == "R":
         return True
     return False
 
 #verifica se a cor da peça escolhida está condizente com a rodada
-def validacao_cor(peca,rodada_atual):
+def validacao_cor(peca:str,rodada_atual:int)->bool:
     turno=controlar_turno(rodada_atual)
     if turno == "Brancas jogam":
         #se for branca
@@ -72,8 +83,10 @@ def validacao_cor(peca,rodada_atual):
             print("Peça inválida, rodada das pretas!")
             return False
 
-# validação específica do movimento de cada peça
-def validacao_mov_peca(rodada_atual,peca, linhaI, colunaI, linhaF, colunaF,captura=False):
+def validacao_mov_peca(rodada_atual:int,peca:str, linhaI:int, colunaI:int, linhaF:int, colunaF:int,captura:bool=False)->bool:
+    """
+    Encaminha para validação específica do movimento de cada peça.
+    """
     match peca:
         # retorna um boolean
         case "p":
@@ -98,14 +111,20 @@ def validacao_mov_peca(rodada_atual,peca, linhaI, colunaI, linhaF, colunaF,captu
             from pecas import validacao_mov_dama
             return validacao_mov_dama(linhaI, colunaI, linhaF, colunaF)
 
-def cores_diferentes(atacante,adversaria):
+def cores_diferentes(atacante:str,adversaria:str)->bool:
+    """
+    Verifica se as cores das peças são diferentes, no caso de captura.
+    """
     cor_atacante=eh_branca(atacante)
     cor_adversaria=eh_branca(adversaria)
     if cor_atacante!=cor_adversaria:
         return True
     return False
 
-def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro):
+def caminho_livre(peca:str,linhaI:int,colunaI:int,linhaF:int,colunaF:int,tabuleiro:list)->bool:
+    """"
+    Verifica se o caminho até a posição destino está livre.
+    """
     #cavalo pula, não precisa verificar
     if peca == "c":
         return True
@@ -151,7 +170,10 @@ def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro):
 #linhaF: linha final
 #colunaI: coluna inicial
 #colunaF: coluna final
-def validacao(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual):   
+def validacao(peca:str,linhaI:int,colunaI:int,linhaF:int,colunaF:int,tabuleiro:list,rodada_atual:int)->bool:
+    """
+    Validação genérica, cabível a todas as peças.
+    """   
     #se os parâmetros finais forem válidos
     if posicao_valida(linhaF,colunaF):
         #se a pos de origem não estiver vazia
@@ -178,8 +200,10 @@ def validacao(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro,rodada_atual):
                             if validacao_mov_peca(rodada_atual,peca,linhaI,colunaI,linhaF,colunaF):
                                 return True
 
-#verifica a cada rodada se o jogo acabou (se há apenas um rei)
-def reiVivo(tabuleiro):
+def reiVivo(tabuleiro:list)->bool:
+    """
+    Verifica se o jogo acabou (se há apenas um rei vivo).
+    """
     reis=[]
     count=0
     L = 0

@@ -3,6 +3,9 @@ from mover import *
 from tabuleiro import *
 
 def main():
+    """
+    Gere loop de jogo e define valores iniciais das variáveis (carregadas ou novas)
+    """
     #define se criará um tabuleiro novo ou carregará um antigo
     carregar=input("Carregar jogo?S/N ").lower()
     print()
