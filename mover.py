@@ -26,14 +26,7 @@ def converter_coluna(coluna):
 
 #linhas para os números corretos dos índices
 def converter_linha(linha):
-    try:    
-        return 8 - int(linha)
-    except ValueError:
-        letras=["a","b","c","d","e","f","g","h"]
-        for j in range(len(letras)):
-            if linha==letras[j]:
-                print("A linha deve ser um número de 1 a 8")
-                exit()
+    return 8 - int(linha)
 
 def armazenar_capturadas(capturada,brancas,pretas):
     if eh_branca(capturada):

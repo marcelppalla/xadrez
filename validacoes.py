@@ -109,6 +109,13 @@ def caminho_livre(peca,linhaI,colunaI,linhaF,colunaF,tabuleiro):
     #cavalo pula, não precisa verificar
     if peca == "c":
         return True
+    
+    #se rota for em L, não sendo cavalo, retorna false
+    diff_linha= abs(linhaF-linhaI)
+    diff_coluna= abs(colunaF-colunaI)
+    if linhaI != linhaF and colunaI != colunaF and diff_linha != diff_coluna:
+        return False
+    
     #direção do passo
     dir_passo_linha=0
 

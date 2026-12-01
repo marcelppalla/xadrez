@@ -45,46 +45,40 @@ def eh_branca(peca):
     return False
 
 def salvarJogo(nome_arquivo,tabuleiro,rodada_atual,brancas,pretas):
-    try:    
-        with open(nome_arquivo,"w", encoding="utf-8",newline="") as arquivo:
-            printer=csv.writer(arquivo)
-            #salva linha por linha do tabuleiro no arquivo csv
-            for linha in tabuleiro:
-                printer.writerow(linha)
-            #salva a rodada atual
-            printer.writerow([rodada_atual]) #[8]
-            #salva pecas capturadas brancas
-            printer.writerow(brancas) #[9]
-            #salva pecas capturadas pretas
-            printer.writerow(pretas) #[10]
-    except FileNotFoundError:
-        print("Arquivo não encontrado!")
+    with open(nome_arquivo,"w", encoding="utf-8",newline="") as arquivo:
+        printer=csv.writer(arquivo)
+        #salva linha por linha do tabuleiro no arquivo csv
+        for linha in tabuleiro:
+            printer.writerow(linha)
+        #salva a rodada atual
+        printer.writerow([rodada_atual]) #[8]
+        #salva pecas capturadas brancas
+        printer.writerow(brancas) #[9]
+        #salva pecas capturadas pretas
+        printer.writerow(pretas) #[10]
+        print("Jogo Salvo!")
 
 def carregar_jogo(nome_arquivo):
-    try:    
-        with open(nome_arquivo,"r",encoding="utf-8",newline="") as arquivo:
-            leitura= csv.reader(arquivo)
-            capturadas=[]
-            tabuleiro_carregado=[]
-            rodada_carregada=0
-            L=0
-            for linha in leitura:
-                if L<8:
-                    linha_tabuleiro=[]
-                    C=0
-                    while C < 8:
-                        linha_tabuleiro.append(linha[C])
-                        C+=1
-                    tabuleiro_carregado.append(linha_tabuleiro)
-                if L==8: #leitura[8]
-                    rodada_carregada=int(linha[0])
-                if L>8:
-                    capturadas.append(carregar_capturadas(nome_arquivo,linha))
-                L+=1
-        return [tabuleiro_carregado,rodada_carregada,capturadas[0],capturadas[1]]
-    except FileNotFoundError:                          #brancas     #pretas
-        print("Arquivo não encontrado!")
-        exit()
+    with open(nome_arquivo,"r",encoding="utf-8",newline="") as arquivo:
+        leitura= csv.reader(arquivo)
+        capturadas=[]
+        tabuleiro_carregado=[]
+        rodada_carregada=0
+        L=0
+        for linha in leitura:
+            if L<8:
+                linha_tabuleiro=[]
+                C=0
+                while C < 8:
+                    linha_tabuleiro.append(linha[C])
+                    C+=1
+                tabuleiro_carregado.append(linha_tabuleiro)
+            if L==8: #leitura[8]
+                rodada_carregada=int(linha[0])
+            if L>8:
+                capturadas.append(carregar_capturadas(nome_arquivo,linha))
+            L+=1
+    return [tabuleiro_carregado,rodada_carregada,capturadas[0],capturadas[1]]
 
 def carregar_capturadas(nome_arquivo,linha):
     lista_capturadas=[]
